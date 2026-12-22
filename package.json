@@ -1,0 +1,36 @@
+{
+  "name": "cartoon-shorts-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "2D card characters in a painted 3D world, rendered with three.js inside Remotion. A skill, a character kit, an example scene and checkers.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "fetch-assets": "node scripts/fetch_assets.mjs",
+    "studio": "remotion studio shorts/oobleck_pool/index.ts",
+    "still": "remotion still shorts/oobleck_pool/index.ts OobleckPool out/oobleck_still.png --frame=36 --scale=0.5 --gl=swangle --timeout=120000",
+    "render:test": "remotion render shorts/oobleck_pool/index.ts OobleckPool out/oobleck_test.mp4 --scale=0.5 --gl=swangle --concurrency=1 --timeout=120000",
+    "render:clean": "remotion render shorts/oobleck_pool/index.ts OobleckPoolNoCaptions out/oobleck_clean.mp4 --scale=0.5 --gl=swangle --concurrency=1 --timeout=120000",
+    "render": "remotion render shorts/oobleck_pool/index.ts OobleckPool out/oobleck_pool.mp4 --gl=swangle --concurrency=1 --timeout=120000",
+    "check": "esbuild shorts/oobleck_pool/checks.ts --bundle --platform=node --outfile=out/checks.cjs --log-level=error && node out/checks.cjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.17.10",
+    "@remotion/bundler": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "@remotion/three": "4.0.539",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.539",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/three": "0.169.0",
+    "esbuild": "0.28.1",
+    "typescript": "7.0.2"
+  }
+}
