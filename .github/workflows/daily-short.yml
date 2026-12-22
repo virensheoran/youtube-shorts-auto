@@ -49,6 +49,6 @@ jobs:
           git add "queue/$NAME" topics.json
           git commit -m "Daily short $NAME" || true
           git push
-          export URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/queue/${NAME}"
+          export URL="https://virensheoran.github.io/youtube-shorts-auto/queue/${NAME}"
           PAYLOAD=$(python -c 'import json,os; m=json.load(open("out/daily_meta.json")); print(json.dumps({"videoUrl":os.environ["URL"],"title":m["title"],"description":m["description"]}))')
           curl -fsS -X POST "$ZAPIER_WEBHOOK" -H 'Content-Type: application/json' --data "$PAYLOAD"
